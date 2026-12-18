@@ -6,6 +6,24 @@ Emberline brings system information, music, weather and everyday controls togeth
 
 **v1.0.0** · Windows 11 · Rainmeter 5.0+
 
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/ember-light.png">
+  <img src="docs/screenshots/ember-dark.png" alt="All seven Emberline widgets in the Ember palette, arranged in three columns">
+</picture>
+
+<details>
+<summary><strong>Compare Ember, Forest and Noir in light and dark mode</strong></summary>
+
+Each screenshot uses the same sample data and layout. Select a preview to see it at full size.
+
+| Palette | Light | Dark |
+| --- | --- | --- |
+| **Ember** | [![Ember light](docs/screenshots/ember-light.png)](docs/screenshots/ember-light.png) | [![Ember dark](docs/screenshots/ember-dark.png)](docs/screenshots/ember-dark.png) |
+| **Forest** | [![Forest light](docs/screenshots/forest-light.png)](docs/screenshots/forest-light.png) | [![Forest dark](docs/screenshots/forest-dark.png)](docs/screenshots/forest-dark.png) |
+| **Noir** | [![Noir light](docs/screenshots/noir-light.png)](docs/screenshots/noir-light.png) | [![Noir dark](docs/screenshots/noir-dark.png)](docs/screenshots/noir-dark.png) |
+
+</details>
+
 ## What's inside
 
 | Widget | Features |
