@@ -1,0 +1,17 @@
+# Local backups / personal settings snapshots (keep outside this repository)
+*.zip
+*.rmskin
+*.log
+*.csv
+Rainmeter.ini
+Rainmeter.data
+Rainmeter.stats
+Emberline-layout-reference.ini
+Covers/
+PersonalBackup/
+.env
+*.local
+__pycache__/
+.vscode/
+Thumbs.db
+.DS_Store

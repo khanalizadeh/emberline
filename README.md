@@ -1,0 +1,103 @@
+# Emberline
+
+**A warm little control center for your Windows desktop.**
+
+Emberline brings system information, music, weather and everyday controls together in a modular set of Rainmeter skins. The original amber and teal palette was made to sit over warm, atmospheric wallpapers, but the widgets work independently of any wallpaper, monitor layout or particular PC.
+
+**v1.0.0** · Windows 11 · Rainmeter 5.0+
+
+## What's inside
+
+| Widget | Features |
+|---|---|
+| Clock | Time, date and system uptime |
+| Performance | CPU, RAM, Windows GPU activity, dedicated VRAM, activity graph and top CPU process |
+| Storage & network | One- or two-drive variants, disk labels, usage, free space and live network activity |
+| Audio | Volume slider, mute, incremental volume controls, active output name, next output, device icon |
+| Now playing | Windows media sessions (including Spotify), album artwork, progress and targeted previous/play-pause/next; a separate MusicBee mode |
+| Temperatures | CPU package temperature from LibreHardwareMonitor logs; NVIDIA GPU temperature via `nvidia-smi`, or best-effort compatible GPU sensors from LHM |
+| Weather | Current conditions and five-day forecast via Open-Meteo |
+
+Three palettes are included: **Ember**, **Forest** and **Noir**. All modules are independently loadable. No custom wallpaper or proprietary artwork is distributed.
+
+## Installation
+
+### 1. Prerequisites
+
+- Windows 11 and [Rainmeter 5.0 or newer](https://www.rainmeter.net/). Audio requires the native Rainmeter 5 Audio and Mouse measures. Older releases are not supported by this portable edition.
+- Standard Windows fonts (Segoe UI and Segoe MDL2 Assets). PowerShell 5.1 is included in Windows and is used by the media and temperature readers.
+- **Optional:** [MusicBee](https://getmusicbee.com/) for the dedicated local music mode; [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) for CPU and compatible GPU temperatures; NVIDIA driver tools for NVIDIA temperatures; an internet connection for weather.
+
+No API key, account subscription, browser extension, Python runtime or administrator rights are needed just to install the skins. The optional sensor app may need elevation to read hardware sensors. Install dependencies from their official sources.
+
+### 2. Copy the skin folder
+
+1. Download this repository or clone it (for GitHub: **Code > Download ZIP**).
+2. Extract it. Copy the inner **`Emberline`** folder to `Documents\Rainmeter\Skins` (or your configured Rainmeter skin directory). If updating an existing install, back that folder up first. Preserve your existing personal settings and theme colors if applicable.
+3. In the system tray, right-click Rainmeter and choose **Refresh all**. Open **Manage** and expand Emberline.
+4. Open each folder and load its `.ini` file. In StorageNetwork, select **SingleDrive.ini** for one drive or **StorageNetwork.ini** for two. In NowPlaying, choose **Windows.ini** or **MusicBee.ini**.
+5. Drag the widgets wherever you want. Rainmeter's Manage panel lets you adjust coordinates or monitor assignment. You do not need an ultrawide or a second screen.
+6. In **Manage > Layouts**, save a named layout, e.g. `Emberline`. Layouts record positions; they do not contain the actual skin files. Keep both your skin folder and saved layout backed up.
+
+### 3. Configure your machine before loading the optional widgets
+
+All paths below are relative to the installed `Emberline` skin folder. Edit `.inc` files with a Unicode-aware editor, preserve their encoding, and make sure `[Variables]` remains present. After changing them, select **Refresh all**.
+
+| File | Settings |
+|---|---|
+| `@Resources/Settings.inc` | `Drive` (defaults to Windows' system drive), `Drive2` (set to an actual second fixed volume; only used in the two-drive variant), `SensorLogDir`, and `PreferSpotify` |
+| `@Resources/Core/Location.inc` | `WeatherLocation`, `Latitude`, `Longitude`. London is an example, not automatic geolocation. Use city-level coordinates. Forecast timezone is selected by Open-Meteo from those coordinates. |
+| `@Resources/Theme.inc` | Font faces, panel opacity, foreground and accent colors |
+
+**Storage.** If the second drive is missing, choose `SingleDrive.ini` instead. To use the dual-drive version, set `Drive2=E:` (for example) to the desired fixed drive. Volume labels are read from Windows; they are not hardcoded. Click a drive name to open it in File Explorer. Default primary drive uses `[%SystemDrive]`.
+
+**Theme.** Copy the contents of `@Resources/Themes/Ember.inc`, `Forest.inc` or `Noir.inc` into `@Resources/Theme.inc`, or edit the color variables manually. Use RGBA values (0-255). Do not remove `[Variables]`. Themes do not overwrite device, location or drive settings.
+
+**Music: Windows / Spotify.** Open a player that publishes a Windows media session and play a track. Load `Windows.ini`. The widget selects the Windows current session by default. To prefer Spotify whenever it has a session, set `PreferSpotify=1`. The media transport commands target the displayed app's unique session instead of dispatching global keys. Window-title fallback for Spotify can show a title when metadata is unavailable, but the controls intentionally do nothing when there is no unique session to target. If Spotify metadata is missing, check its desktop media integration and restart the app. A compatible player must expose its artwork for the widget to show it.
+
+**Music: MusicBee.** First open **Edit > Preferences > Plugins**, enable **CD Art Display**, restart MusicBee, and start playing a track. Then select `MusicBee.ini` or click `MusicBee >` in the Windows media widget. CAD provides track data, artwork, time and dedicated playback controls. Switch back using `Windows media >`. This prerequisite is essential: otherwise MusicBee will appear idle even while playing.
+
+**Audio.** Drag the slider or use the buttons. The current output name updates from Rainmeter's Audio measure. `Next device` cycles through available Windows playback outputs. Disable unused outputs only if desired using Windows Sound settings (do not disable an output you still use). Headphone icons are inferred from English words in device names, so generic icons can appear for differently named devices.
+
+**Temperatures.** Download LibreHardwareMonitor, extract it to a permanent folder (for example `%ProgramFiles%\LibreHardwareMonitor`) and start it. The portable ZIP is not an installer. Use the supported build for your installed .NET runtime. In LHM, enable **Options > Log Sensors** and choose a log interval around 10-15 seconds; enable its startup/minimize options if you want continuous monitoring. Set `SensorLogDir` to the directory containing actual `LibreHardwareMonitorLog-*.csv` files, not just the executable if logs are elsewhere. Use an absolute path without surrounding quotes (avoid single quotes in the folder name; the inline PowerShell reader takes a quoted path). CPU package / AMD Tctl/Tdie readings are preferred. The NVIDIA driver tool `nvidia-smi.exe`, if present on PATH, provides GPU temperature; otherwise the widget tries compatible core temperature entries in current LHM logs. Hardware support varies; unavailable sensors display `--` rather than invented temperatures. The widget expects LHM's standard two-row CSV headers and fresh logs, as used in LHM 0.9.6. CSV logging accumulates files; occasionally check log storage and remove only old logs you no longer need.
+
+**Weather.** Configure your desired city and coordinates, then load the widget. Open-Meteo needs internet access and receives those city-level coordinates. `Refresh` requests a new forecast; otherwise it fetches approximately every 30 minutes. Forecasts are Celsius, km/h and local to the configured city.
+
+### 4. Check and troubleshoot
+
+- **Blank widgets:** use Rainmeter 5.0+, ensure `@Resources` is inside the `Emberline` folder, and preserve the `[Variables]` headers and Unicode encoding. Refresh all, then check Rainmeter's log for errors.
+- **No media data:** choose the correct player mode and complete the MusicBee CAD setup or enable Windows media integration in the player. When both players are open, controls are session-specific; no global media-key fallback is sent. If multiple sessions have the same app identity, no command is issued rather than targeting the wrong one.
+- **CPU/GPU temperature missing:** confirm that LHM is running, logs are updating, and the configured directory is correct. If your GPU is not supported by LHM or NVIDIA tools, its temperature will be unavailable. GPU activity and VRAM use Windows performance counters and may also vary by driver.
+- **Storage empty/missing:** verify drive letters or switch to the one-drive variant. The widgets are metric-only; they do not delete, move or modify your files.
+- **No artwork:** some players do not publish artwork through Windows media sessions. Existing metadata can still be displayed.
+- **Backup:** store the installed skin folder with your personal settings privately, plus your Rainmeter layout. Never publish your own weather coordinates, logs, cached artwork, other app data, or display configuration unintentionally.
+
+## Source and design
+
+```
+Emberline/
+  @Resources/             shared colors, settings, Lua and palettes
+  Audio/                  native Rainmeter 5 audio controls
+  Clock/
+  NowPlaying/             Windows media and MusicBee variants
+  Performance/
+  StorageNetwork/         single- and dual-drive variants
+  Temperatures/
+  Weather/
+```
+
+The deployed `.ini`, `.inc` and `.lua` files are intentionally **UTF-16 LE with BOM** for Rainmeter compatibility. Edit with a Unicode-aware editor; `.gitattributes` preserves bytes on checkout. A number of media and hardware data readers use local PowerShell through Rainmeter; no remote script is downloaded or run. The media reader keeps a small artwork cache in `%LOCALAPPDATA%\Emberline\Covers`. No credentials or music collection are included. The weather widget uses the [Open-Meteo API](https://open-meteo.com/).
+
+For developers, `python scripts/validate.py` validates the source structure and config references without needing Rainmeter (Python is optional and not needed for installation). See [CHANGELOG.md](CHANGELOG.md) for changes. The source was validated statically and against a synthetic temperature fixture; they have not been tested end-to-end on every Windows hardware/player configuration.
+
+## Roadmap
+
+- The Curiosity Cabinet: sourced historical trivia and On This Day.
+- A Steam library explorer and random game picker.
+- Audio spectrum and music library statistics.
+
+## License
+
+MIT. See [LICENSE](LICENSE). Rainmeter, MusicBee, LibreHardwareMonitor, and Open-Meteo are separate third-party projects; their own licenses and terms apply.
+
+Made for a desktop that feels like home. 🧡

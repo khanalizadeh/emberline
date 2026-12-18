@@ -1,0 +1,6 @@
+# Preserve Rainmeter Unicode BOM and CRLF bytes exactly (including GitHub ZIPs).
+*.ini -text
+*.inc -text
+*.lua -text
+*.md text eol=lf
+*.py text eol=lf
