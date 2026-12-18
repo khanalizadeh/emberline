@@ -33,7 +33,7 @@ No API key, account subscription, browser extension, Python runtime or administr
 ### 2. Copy the skin folder
 
 1. Download this repository or clone it (for GitHub: **Code > Download ZIP**).
-2. Extract it. Copy the inner **`Emberline`** folder to `Documents\Rainmeter\Skins` (or your configured Rainmeter skin directory). If updating an existing install, back that folder up first. Preserve your existing personal settings and theme colors if applicable.
+2. Extract it. Copy the inner **`Emberline`** folder to `Documents\Rainmeter\Skins` (or your configured Rainmeter skin directory). If updating an existing install, back that folder up first. Keep your personal Settings.inc and Core/Location.inc. When upgrading from 1.0.0, use the new Theme.inc and palette files. Transfer any custom colors from your backup into the corresponding palette file.
 3. In the system tray, right-click Rainmeter and choose **Refresh all**. Open **Manage** and expand Emberline.
 4. Open each folder and load its `.ini` file. In StorageNetwork, select **SingleDrive.ini** for one drive or **StorageNetwork.ini** for two. In NowPlaying, choose **Windows.ini** or **MusicBee.ini**.
 5. Drag the widgets wherever you want. Rainmeter's Manage panel lets you adjust coordinates or monitor assignment. You do not need an ultrawide or a second screen.
@@ -47,11 +47,21 @@ All paths below are relative to the installed `Emberline` skin folder. Edit `.in
 |---|---|
 | `@Resources/Settings.inc` | `Drive` (defaults to Windows' system drive), `Drive2` (set to an actual second fixed volume; only used in the two-drive variant), `SensorLogDir`, and `PreferSpotify` |
 | `@Resources/Core/Location.inc` | `WeatherLocation`, `Latitude`, `Longitude`. London is an example, not automatic geolocation. Use city-level coordinates. Forecast timezone is selected by Open-Meteo from those coordinates. |
-| `@Resources/Theme.inc` | Font faces, panel opacity, foreground and accent colors |
+| `@Resources/Theme.inc` | Shared palette and appearance selections, saved automatically by the menu |
 
 **Storage.** If the second drive is missing, choose `SingleDrive.ini` instead. To use the dual-drive version, set `Drive2=E:` (for example) to the desired fixed drive. Volume labels are read from Windows; they are not hardcoded. Click a drive name to open it in File Explorer. Default primary drive uses `[%SystemDrive]`.
 
-**Theme.** Copy the contents of `@Resources/Themes/Ember.inc`, `Forest.inc` or `Noir.inc` into `@Resources/Theme.inc`, or edit the color variables manually. Use RGBA values (0-255). Do not remove `[Variables]`. Themes do not overwrite device, location or drive settings.
+**Global settings.** Right-click any Emberline widget. Checkmarks show your current selections. The following settings apply to all Emberline widgets, including those loaded later. Other Rainmeter suites are unaffected.
+
+- **Palette** selects Ember, Forest or Noir.
+- **Appearance** selects Light, Dark or System. System follows the Windows app color mode within about five seconds. The initial setting is Ember with Dark appearance.
+- **Transparency** fades the whole widget, including text and icons, in 10% steps from 0% to 90%. Choose 0% to restore the palette's original opacity. Transparency changes take effect without reloading the widgets.
+
+**Refresh widget** reloads only the widget you clicked. **Rainmeter** opens its original context menu. Ctrl+right-click also opens the original menu, where **Custom skin actions** provides alternate palette and appearance controls.
+
+The popup uses a small local Windows helper, `@Resources/Core/ThemeMenu.exe`, which exits when the menu closes. Its C# source is beside it. To rebuild with the Windows .NET Framework compiler, run `./scripts/build-menu.ps1` in PowerShell from the repository root.
+
+To customize fonts or RGBA colors, edit the palette file in `@Resources/Themes/` for dark mode or `@Resources/Themes/Light/` for light mode. Keep the menu marker and refresh the skins after manual edits.
 
 **Music: Windows / Spotify.** Open a player that publishes a Windows media session and play a track. Load `Windows.ini`. The widget selects the Windows current session by default. To prefer Spotify whenever it has a session, set `PreferSpotify=1`. The media transport commands target the displayed app's unique session instead of dispatching global keys. Window-title fallback for Spotify can show a title when metadata is unavailable, but the controls intentionally do nothing when there is no unique session to target. If Spotify metadata is missing, check its desktop media integration and restart the app. A compatible player must expose its artwork for the widget to show it.
 

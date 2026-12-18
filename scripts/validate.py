@@ -19,10 +19,64 @@ def config(p):
 
 skins=list(ROOT.rglob('*.ini'))
 assert len(skins)==9, len(skins)
+resources=ROOT/'@Resources'
+theme=config(resources/'Core/ThemeMenu.inc')
+menu=theme['Rainmeter']
+assert menu['RightMouseUpAction']=='[!CommandMeasure MeasureThemePopup "Run"]'
+popup=theme['MeasureThemePopup']
+assert popup['FinishAction']=='[!CommandMeasure MeasureThemeSelection "SelectItem()"]'
+assert theme['MeasureThemeSelection']['ScriptFile']==r'#@#Core\ThemeMenu.lua'
+assert popup['Program']==r'""#@#Core\ThemeMenu.exe""'
+assert popup['Parameter']=='#Palette# #Appearance#'
+assert (resources/'Core/ThemeMenu.exe').read_bytes().startswith(b'MZ')
+helper=(resources/'Core/ThemeMenu.cs').read_text(encoding='ascii')
+handler=read(resources/'Core/ThemeMenu.lua')
+assert config(resources/'Theme.inc')['Variables']['Transparency']=='0'
+assert "'!SetTransparencyGroup', alpha(percent), 'Emberline'" in handler
+assert "'!SetTransparency', alpha(" in handler
+choices=re.findall(r'"(\w+)"',helper.split('Choices = {')[1].split('};')[0])
+assert menu['Group']=='Emberline' and menu['ContextTitle4']=='-'
+palettes=('Ember','Forest','Noir')
+modes=('Light','Dark','System')
+assert choices==['Cancel',*palettes,*modes,*map(str,range(0,100,10)),'Refresh','Rainmeter']
+for index,choice in enumerate((*palettes,None,*modes),1):
+    if not choice:
+        continue
+    suffix='' if index==1 else str(index)
+    key='Palette' if choice in palettes else 'Appearance'
+    assert f"{choice}='{key}'" in handler
+    assert menu['ContextTitle'+suffix]==f'#{choice}Mark# {key} - {choice}'
+    assert menu['ContextAction'+suffix]==(
+        f'[!WriteKeyValue Variables {key} {choice} "#@#Theme.inc"][!RefreshGroup Emberline]')
+
+def load_variables(path, values, selection):
+    for key,value in config(path)['Variables'].items():
+        if key.startswith('@Include'):
+            target=re.sub(r'#(\w+)#',lambda m:values[m[1]],value[3:])
+            load_variables(resources/target.replace('\\','/'),values,selection)
+        else:
+            values[key]=value
+    if path==resources/'Theme.inc':
+        values.update(selection)
+
+for palette in palettes:
+    for mode,tone in [('Dark','Light'),('Light','Dark'),('System','Light'),('System','Dark')]:
+        selection=dict(Palette=palette,Appearance=mode,SystemTone=tone)
+        values={}
+        load_variables(resources/'Core/ThemeMenu.inc',values,selection)
+        effective=tone if mode=='System' else mode
+        assert values['IsLight']==str(int(effective=='Light'))
+        for choice in (*palettes,*modes):
+            assert values[choice+'Mark']==('●' if choice in (palette,mode) else '○')
+        for color in ('Panel','Border','Text','Muted','Accent','Accent2','Track','Divider','Hot'):
+            rgba=values[color].split(',')
+            assert len(rgba)==4 and all(0<=int(v)<=255 for v in rgba)
+
 for p in ROOT.rglob('*'):
     if p.suffix in {'.ini','.inc'}:
         c=config(p)
         if p.suffix=='.ini':
+            assert c['Variables']['@IncludeTheme']==r'#@#Core\ThemeMenu.inc',p
             assert {'Rainmeter','Metadata','Variables'}.issubset(c.sections()),p
             h=int(c['Rainmeter']['SkinHeight']); w=int(c['Rainmeter']['SkinWidth'])
             assert h>0 and w>0
