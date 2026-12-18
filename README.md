@@ -55,7 +55,7 @@ All paths below are relative to the installed `Emberline` skin folder. Edit `.in
 
 - **Palette** selects Ember, Forest or Noir.
 - **Appearance** selects Light, Dark or System. System follows the Windows app color mode within about five seconds. The initial setting is Ember with Dark appearance.
-- **Transparency** fades the whole widget, including text and icons, in 10% steps from 0% to 90%. Choose 0% to restore the palette's original opacity. Transparency changes take effect without reloading the widgets.
+- **Transparency** adjusts the fade in 10% steps from 0% to 90%. Check **Background only** at the top of this submenu to fade just the panel and its border. Text, icons and controls stay at full opacity. Uncheck it to fade the entire widget at the same percentage. Choose 0% to restore the palette's original opacity. Transparency changes take effect without reloading the widgets.
 
 **Refresh widget** reloads only the widget you clicked. **Rainmeter** opens its original context menu. Ctrl+right-click also opens the original menu, where **Custom skin actions** provides alternate palette and appearance controls.
 

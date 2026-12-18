@@ -32,13 +32,15 @@ assert (resources/'Core/ThemeMenu.exe').read_bytes().startswith(b'MZ')
 helper=(resources/'Core/ThemeMenu.cs').read_text(encoding='ascii')
 handler=read(resources/'Core/ThemeMenu.lua')
 assert config(resources/'Theme.inc')['Variables']['Transparency']=='0'
-assert "'!SetTransparencyGroup', alpha(percent), 'Emberline'" in handler
-assert "'!SetTransparency', alpha(" in handler
+assert config(resources/'Theme.inc')['Variables']['BackgroundOnly']=='0'
+assert "'!SetVariableGroup', key, value, 'Emberline'" in handler
+assert "backgroundOnly and '255' or alpha(255, percent)" in handler
+assert 'setShared(\'BackgroundOnly\'' in handler
 choices=re.findall(r'"(\w+)"',helper.split('Choices = {')[1].split('};')[0])
 assert menu['Group']=='Emberline' and menu['ContextTitle4']=='-'
 palettes=('Ember','Forest','Noir')
 modes=('Light','Dark','System')
-assert choices==['Cancel',*palettes,*modes,*map(str,range(0,100,10)),'Refresh','Rainmeter']
+assert choices==['Cancel',*palettes,*modes,*map(str,range(0,100,10)),'Refresh','Rainmeter','BackgroundOnly']
 for index,choice in enumerate((*palettes,None,*modes),1):
     if not choice:
         continue
@@ -76,6 +78,8 @@ for p in ROOT.rglob('*'):
     if p.suffix in {'.ini','.inc'}:
         c=config(p)
         if p.suffix=='.ini':
+            shape=c['MeterBackground']['Shape']
+            assert 'Fill Color #Panel#' in shape and 'Stroke Color #Border#' in shape
             assert c['Variables']['@IncludeTheme']==r'#@#Core\ThemeMenu.inc',p
             assert {'Rainmeter','Metadata','Variables'}.issubset(c.sections()),p
             h=int(c['Rainmeter']['SkinHeight']); w=int(c['Rainmeter']['SkinWidth'])
