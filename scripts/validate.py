@@ -18,7 +18,7 @@ def config(p):
     return c
 
 skins=list(ROOT.rglob('*.ini'))
-assert len(skins)==9, len(skins)
+assert len(skins)==8, len(skins)
 resources=ROOT/'@Resources'
 theme=config(resources/'Core/ThemeMenu.inc')
 menu=theme['Rainmeter']
@@ -99,8 +99,9 @@ for p in ROOT.rglob('*'):
 assert not re.search(r'(?m)^\[(?:Measure|Meter)Drive2',read(ROOT/'StorageNetwork/SingleDrive.ini'))
 assert 'timezone=auto' in read(ROOT/'Weather/Weather.ini')
 assert '#SensorLogDir#' in read(ROOT/'Temperatures/Temperatures.ini')
-assert 'TryTogglePlayPauseAsync()' in read(ROOT/'NowPlaying/Windows.ini')
-assert 'Measure=MediaKey' not in read(ROOT/'NowPlaying/Windows.ini')
-assert 'PlayerName=CAD' in read(ROOT/'NowPlaying/MusicBee.ini')
+media=read(ROOT/'NowPlaying/NowPlaying.ini')
+assert 'TryTogglePlayPauseAsync()' in media and 'Measure=MediaKey' not in media
+assert 'PlayerName=CAD' in media and 'PlayerType=State' in media
+assert '!ActivateConfig' not in media
 assert 'MouseActionCursorName=HAND' in read(ROOT/'Audio/Audio.ini')
 print(f'Validated {len(skins)} skin variants, dependencies and markup.')

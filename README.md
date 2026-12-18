@@ -14,7 +14,7 @@ Emberline brings system information, music, weather and everyday controls togeth
 | Performance | CPU, RAM, Windows GPU activity, dedicated VRAM, activity graph and top CPU process |
 | Storage & network | One- or two-drive variants, disk labels, usage, free space and live network activity |
 | Audio | Volume slider, mute, incremental volume controls, active output name, next output, device icon |
-| Now playing | Windows media sessions (including Spotify), album artwork, progress and targeted previous/play-pause/next; a separate MusicBee mode |
+| Now playing | Automatic switching between MusicBee and Windows media sessions (including Spotify), with artwork, progress and player-specific controls |
 | Temperatures | CPU package temperature from LibreHardwareMonitor logs; NVIDIA GPU temperature via `nvidia-smi`, or best-effort compatible GPU sensors from LHM |
 | Weather | Current conditions and five-day forecast via Open-Meteo |
 
@@ -26,7 +26,7 @@ Three palettes are included: **Ember**, **Forest** and **Noir**. All modules are
 
 - Windows 11 and [Rainmeter 5.0 or newer](https://www.rainmeter.net/). Audio requires the native Rainmeter 5 Audio and Mouse measures. Older releases are not supported by this portable edition.
 - Standard Windows fonts (Segoe UI and Segoe MDL2 Assets). PowerShell 5.1 is included in Windows and is used by the media and temperature readers.
-- **Optional:** [MusicBee](https://getmusicbee.com/) for the dedicated local music mode; [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) for CPU and compatible GPU temperatures; NVIDIA driver tools for NVIDIA temperatures; an internet connection for weather.
+- **Optional:** [MusicBee](https://getmusicbee.com/) for local music playback; [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) for CPU and compatible GPU temperatures; NVIDIA driver tools for NVIDIA temperatures; an internet connection for weather.
 
 No API key, account subscription, browser extension, Python runtime or administrator rights are needed just to install the skins. The optional sensor app may need elevation to read hardware sensors. Install dependencies from their official sources.
 
@@ -35,7 +35,7 @@ No API key, account subscription, browser extension, Python runtime or administr
 1. Download this repository or clone it (for GitHub: **Code > Download ZIP**).
 2. Extract it. Copy the inner **`Emberline`** folder to `Documents\Rainmeter\Skins` (or your configured Rainmeter skin directory). If updating an existing install, back that folder up first. Keep your personal Settings.inc and Core/Location.inc. When upgrading from 1.0.0, use the new Theme.inc and palette files. Transfer any custom colors from your backup into the corresponding palette file.
 3. In the system tray, right-click Rainmeter and choose **Refresh all**. Open **Manage** and expand Emberline.
-4. Open each folder and load its `.ini` file. In StorageNetwork, select **SingleDrive.ini** for one drive or **StorageNetwork.ini** for two. In NowPlaying, choose **Windows.ini** or **MusicBee.ini**.
+4. Open each folder and load its `.ini` file. In StorageNetwork, select **SingleDrive.ini** for one drive or **StorageNetwork.ini** for two. In NowPlaying, load **NowPlaying.ini**. When upgrading, back up and remove the old Windows.ini and MusicBee.ini variants from this folder.
 5. Drag the widgets wherever you want. Rainmeter's Manage panel lets you adjust coordinates or monitor assignment. You do not need an ultrawide or a second screen.
 6. In **Manage > Layouts**, save a named layout, e.g. `Emberline`. Layouts record positions; they do not contain the actual skin files. Keep both your skin folder and saved layout backed up.
 
@@ -63,9 +63,11 @@ The popup uses a small local Windows helper, `@Resources/Core/ThemeMenu.exe`, wh
 
 To customize fonts or RGBA colors, edit the palette file in `@Resources/Themes/` for dark mode or `@Resources/Themes/Light/` for light mode. Keep the menu marker and refresh the skins after manual edits.
 
-**Music: Windows / Spotify.** Open a player that publishes a Windows media session and play a track. Load `Windows.ini`. The widget selects the Windows current session by default. To prefer Spotify whenever it has a session, set `PreferSpotify=1`. The media transport commands target the displayed app's unique session instead of dispatching global keys. Window-title fallback for Spotify can show a title when metadata is unavailable, but the controls intentionally do nothing when there is no unique session to target. If Spotify metadata is missing, check its desktop media integration and restart the app. A compatible player must expose its artwork for the widget to show it.
+**Now playing.** Start playback in MusicBee or a Windows media app. The upper-right label identifies the source. When both are playing, the most recently detected start wins. MusicBee wins a simultaneous start. If both are paused, the widget keeps the last player available for resume. Windows sessions are checked every three seconds.
 
-**Music: MusicBee.** First open **Edit > Preferences > Plugins**, enable **CD Art Display**, restart MusicBee, and start playing a track. Then select `MusicBee.ini` or click `MusicBee >` in the Windows media widget. CAD provides track data, artwork, time and dedicated playback controls. Switch back using `Windows media >`. This prerequisite is essential: otherwise MusicBee will appear idle even while playing.
+**Windows media and Spotify.** Playing sessions take priority over paused ones. Set `PreferSpotify=1` to favor Spotify among active Windows players. Controls target the displayed app only when its session is unique. Spotify window titles can supply display-only metadata if media integration is unavailable.
+
+**MusicBee.** Enable **Edit > Preferences > Plugins > CD Art Display** and restart MusicBee. This supplies artwork, progress and dedicated controls. When MusicBee also appears as a Windows session, the widget favors its direct connection.
 
 **Audio.** Drag the slider or use the buttons. The current output name updates from Rainmeter's Audio measure. `Next device` cycles through available Windows playback outputs. Disable unused outputs only if desired using Windows Sound settings (do not disable an output you still use). Headphone icons are inferred from English words in device names, so generic icons can appear for differently named devices.
 
@@ -76,7 +78,7 @@ To customize fonts or RGBA colors, edit the palette file in `@Resources/Themes/`
 ### 4. Check and troubleshoot
 
 - **Blank widgets:** use Rainmeter 5.0+, ensure `@Resources` is inside the `Emberline` folder, and preserve the `[Variables]` headers and Unicode encoding. Refresh all, then check Rainmeter's log for errors.
-- **No media data:** choose the correct player mode and complete the MusicBee CAD setup or enable Windows media integration in the player. When both players are open, controls are session-specific; no global media-key fallback is sent. If multiple sessions have the same app identity, no command is issued rather than targeting the wrong one.
+- **No media data:** complete the MusicBee CAD setup or enable Windows media integration in the player. When both players are open, controls are session-specific; no global media-key fallback is sent. If multiple sessions have the same app identity, no command is issued rather than targeting the wrong one.
 - **CPU/GPU temperature missing:** confirm that LHM is running, logs are updating, and the configured directory is correct. If your GPU is not supported by LHM or NVIDIA tools, its temperature will be unavailable. GPU activity and VRAM use Windows performance counters and may also vary by driver.
 - **Storage empty/missing:** verify drive letters or switch to the one-drive variant. The widgets are metric-only; they do not delete, move or modify your files.
 - **No artwork:** some players do not publish artwork through Windows media sessions. Existing metadata can still be displayed.
@@ -89,7 +91,7 @@ Emberline/
   @Resources/             shared colors, settings, Lua and palettes
   Audio/                  native Rainmeter 5 audio controls
   Clock/
-  NowPlaying/             Windows media and MusicBee variants
+  NowPlaying/             unified MusicBee and Windows media widget
   Performance/
   StorageNetwork/         single- and dual-drive variants
   Temperatures/
