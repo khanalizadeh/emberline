@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0
+
+- Install all seven widgets from a single Rainmeter package.
+- Right-click any widget to change the global palette, light or dark appearance, Windows app mode tracking and transparency.
+- Use Background only to keep text, icons and controls fully visible.
+- Now Playing follows MusicBee and Windows media automatically and routes controls to the displayed player.
+
 ## 1.0.0 — Initial release
 
 - Modular desktop dashboard with seven widgets and nine loadable skin variants.

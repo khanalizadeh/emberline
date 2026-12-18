@@ -4,7 +4,7 @@
 
 Emberline brings system information, music, weather and everyday controls together in a modular set of Rainmeter skins. The original amber and teal palette was made to sit over warm, atmospheric wallpapers, but the widgets work independently of any wallpaper, monitor layout or particular PC.
 
-**v1.0.0** · Windows 11 · Rainmeter 5.0+
+**v1.1.0** · Windows 11 · Rainmeter 5.0+
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/ember-light.png">
@@ -48,7 +48,18 @@ Three palettes are included: **Ember**, **Forest** and **Noir**. All modules are
 
 No API key, account subscription, browser extension, Python runtime or administrator rights are needed just to install the skins. The optional sensor app may need elevation to read hardware sensors. Install dependencies from their official sources.
 
-### 2. Copy the skin folder
+### 2. Install Emberline
+
+[Download the Emberline 1.1.0 installer](https://github.com/khanalizadeh/emberline/releases/download/v1.1.0/Emberline_1.1.0.rmskin)
+
+1. If upgrading, back up your Emberline folder and save your current Rainmeter layout.
+2. Double-click the downloaded .rmskin file and select **Install**. Leave **Load included skins** selected to open the Clock.
+3. Right-click the Rainmeter tray icon, choose **Manage**, and expand **Emberline**. Load the widgets you want and drag them into place. Choose **SingleDrive.ini** for one drive or **StorageNetwork.ini** for two. Use **NowPlaying.ini** for both Windows media and MusicBee.
+4. Save your arrangement in **Manage > Layouts**. See the settings below to customize weather, storage and sensors.
+
+<details>
+<summary>Manual installation from source</summary>
+
 
 1. Download this repository or clone it (for GitHub: **Code > Download ZIP**).
 2. Extract it. Copy the inner **`Emberline`** folder to `Documents\Rainmeter\Skins` (or your configured Rainmeter skin directory). If updating an existing install, back that folder up first. Keep your personal Settings.inc and Core/Location.inc. When upgrading from 1.0.0, use the new Theme.inc and palette files. Transfer any custom colors from your backup into the corresponding palette file.
@@ -56,6 +67,8 @@ No API key, account subscription, browser extension, Python runtime or administr
 4. Open each folder and load its `.ini` file. In StorageNetwork, select **SingleDrive.ini** for one drive or **StorageNetwork.ini** for two. In NowPlaying, load **NowPlaying.ini**. When upgrading, back up and remove the old Windows.ini and MusicBee.ini variants from this folder.
 5. Drag the widgets wherever you want. Rainmeter's Manage panel lets you adjust coordinates or monitor assignment. You do not need an ultrawide or a second screen.
 6. In **Manage > Layouts**, save a named layout, e.g. `Emberline`. Layouts record positions; they do not contain the actual skin files. Keep both your skin folder and saved layout backed up.
+
+</details>
 
 ### 3. Configure your machine before loading the optional widgets
 
