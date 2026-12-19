@@ -90,6 +90,8 @@ All paths below are relative to the installed `Emberline` skin folder. Edit `.in
 
 **Refresh widget** reloads only the widget you clicked. **Rainmeter** opens its original context menu. Ctrl+right-click also opens the original menu, where **Custom skin actions** provides alternate palette and appearance controls.
 
+If the custom menu fails to open within one second, Emberline requests Rainmeter's original menu.
+
 The popup uses a small local Windows helper, `@Resources/Core/ThemeMenu.exe`, which exits when the menu closes. Its C# source is beside it. To rebuild with the Windows .NET Framework compiler, run `./scripts/build-menu.ps1` in PowerShell from the repository root.
 
 To customize fonts or RGBA colors, edit the palette file in `@Resources/Themes/` for dark mode or `@Resources/Themes/Light/` for light mode. Keep the menu marker and refresh the skins after manual edits.

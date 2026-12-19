@@ -22,12 +22,15 @@ assert len(skins)==8, len(skins)
 resources=ROOT/'@Resources'
 theme=config(resources/'Core/ThemeMenu.inc')
 menu=theme['Rainmeter']
-assert menu['RightMouseUpAction']=='[!CommandMeasure MeasureThemePopup "Run"]'
+assert menu['RightMouseUpAction']=='[!CommandMeasure MeasureThemeSelection "OpenMenu()"]'
 popup=theme['MeasureThemePopup']
 assert popup['FinishAction']=='[!CommandMeasure MeasureThemeSelection "SelectItem()"]'
 assert theme['MeasureThemeSelection']['ScriptFile']==r'#@#Core\ThemeMenu.lua'
 assert popup['Program']==r'""#@#Core\ThemeMenu.exe""'
-assert popup['Parameter']=='#Palette# #Appearance#'
+assert popup['Parameter']=='#Palette# #Appearance# #Transparency# #BackgroundOnly# "EmberlineMenu-#CURRENTCONFIG#"'
+assert popup['DynamicVariables']=='1' and popup['UpdateDivider']=='-1'
+assert theme['MeasureThemeOwner']['WindowName']=='EmberlineMenu-#CURRENTCONFIG#'
+assert theme['MeasureThemeWatch']['CheckMenu']=='[!UpdateMeasure MeasureThemeOwner][!CommandMeasure MeasureThemeSelection "CheckMenu()"]'
 assert (resources/'Core/ThemeMenu.exe').read_bytes().startswith(b'MZ')
 helper=(resources/'Core/ThemeMenu.cs').read_text(encoding='ascii')
 handler=read(resources/'Core/ThemeMenu.lua')
